@@ -152,6 +152,14 @@ strategyMoral = {
     safedirep2: morals.safedirep2,
     smartMafia: morals.smartMafia,
     mafia2: morals.laFamilia2,
+    leading1: morals.leading1,
+    leading2: morals.leading2,
+    leading3: morals.leading3,
+    leading4: morals.leading4,
+    leading5: morals.leading5,
+    leading6: morals.leading6,
+    leading7: morals.leading7,
+    leading8: morals.leading8,
 }
 
 import smart_mafia

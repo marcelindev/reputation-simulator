@@ -18,6 +18,7 @@
 from misc_globals import strategies
 from games_and_strategies import cooperate, defect, mafia, mafia2
 import morals
+import leading_eight
 
 
 # Trivial reputation update.
@@ -75,3 +76,11 @@ def neverBetrayTheFamily(me, moral, my_old_rep, her_old_rep, my_action):
 def neverBetrayTheOtherFamily(me, moral, my_old_rep, her_old_rep, my_action):
     # no matter what you do and whom you met, all that counts is the family
     return 1 if strategies[me] == mafia2 else 0
+
+
+# Generic, table-driven update shared by all "Leading Eight" morals;
+# the assessment table per moral lives in morals.leadingEightDynamics.
+def leadingEight(me, moral, my_old_rep, her_old_rep, my_action):
+    return leading_eight.new_reputation(
+        morals.leadingEightDynamics[moral], my_old_rep, her_old_rep, my_action
+    )

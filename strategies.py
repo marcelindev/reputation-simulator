@@ -35,6 +35,16 @@ safedirep = 14
 safedirep2 = 15
 smartMafia = 16
 mafia2 = 17
+# Discriminators judged by the "Leading Eight" norms (see leading_eight.py).
+# IDs must stay contiguous: gui.py uses strategy IDs as colormap indices.
+leading1 = 18  # Standing
+leading2 = 19  # Consistent standing
+leading3 = 20  # Simple standing
+leading4 = 21
+leading5 = 22
+leading6 = 23  # Stern judging
+leading7 = 24  # Strict standing / Staying
+leading8 = 25  # Judging
 
 # Define screen names for the strategies
 strategyName = {
@@ -55,6 +65,14 @@ strategyName = {
     safedirep2: "Gandhi++2",
     smartMafia: "SmartMafia",
     mafia2: "Mafia2",
+    leading1: "Leading1",
+    leading2: "Leading2",
+    leading3: "Leading3",
+    leading4: "Leading4",
+    leading5: "Leading5",
+    leading6: "Leading6",
+    leading7: "Leading7",
+    leading8: "Leading8",
 }
 
 # Strategies for which to insert scenarios automatically, and their names
@@ -72,6 +90,14 @@ scenarioStrategyNames = {
     kandoriInitiallyGood: "KandoriInitiallyGood",
     safedirep: "Gandhi++",
     smartMafia: "smartMafia",
+    leading1: "Leading1",
+    leading2: "Leading2",
+    leading3: "Leading3",
+    leading4: "Leading4",
+    leading5: "Leading5",
+    leading6: "Leading6",
+    leading7: "Leading7",
+    leading8: "Leading8",
 }
 
 # Define colors for the strategies
@@ -135,6 +161,23 @@ strategyColorMap = {
     },
 }
 
+# Every strategy needs a color in every scheme (see gui.py colormap)
+_leadingEightColors = {
+    leading1: "#00CCCC",
+    leading2: "#006666",
+    leading3: "#808000",
+    leading4: "#CCCC66",
+    leading5: "#996633",
+    leading6: "#D2A679",
+    leading7: "#FF3399",
+    leading8: "#99CCFF",
+}
+strategyColorMap["all-different"].update(_leadingEightColors)
+strategyColorMap["nature"].update(_leadingEightColors)
+strategyColorMap["all-disc-yellow"].update(
+    {strategy: "#FFFF00" for strategy in _leadingEightColors}
+)
+
 numberOfDifferentStrategies = len(strategyName.keys())
 
 discriminatorStrategies = [
@@ -153,4 +196,12 @@ discriminatorStrategies = [
     safedirep,
     safedirep2,
     smartMafia,
+    leading1,
+    leading2,
+    leading3,
+    leading4,
+    leading5,
+    leading6,
+    leading7,
+    leading8,
 ]

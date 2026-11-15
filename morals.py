@@ -34,6 +34,25 @@ safedirep = 13
 safedirep2 = 14
 smartMafia = 15
 laFamilia2 = 16
+# The "Leading Eight" norms (see leading_eight.py)
+leading1 = 17  # Standing
+leading2 = 18  # Consistent standing
+leading3 = 19  # Simple standing
+leading4 = 20
+leading5 = 21
+leading6 = 22  # Stern judging
+leading7 = 23  # Strict standing / Staying
+leading8 = 24  # Judging
+leadingEightMorals = [
+    leading1,
+    leading2,
+    leading3,
+    leading4,
+    leading5,
+    leading6,
+    leading7,
+    leading8,
+]
 
 # polarization seed = 0 if moral in polarizationSeedScepticMorals else 1
 polarizationSeedScepticMorals = [saferep, liberal2, safedirep2]
@@ -65,6 +84,14 @@ moralNames = {
     safedirep: "Gandhi++",
     safedirep2: "Gandhi++2",
     smartMafia: "SmartMafia",
+    leading1: "Leading1",
+    leading2: "Leading2",
+    leading3: "Leading3",
+    leading4: "Leading4",
+    leading5: "Leading5",
+    leading6: "Leading6",
+    leading7: "Leading7",
+    leading8: "Leading8",
 }
 # The reputation functions have to be configured at the end of this file
 
@@ -144,6 +171,19 @@ def moralByName(moralName):
     return -1  # none found
 
 
+import leading_eight
+
+# assessment table d per Leading-Eight moral, built from its (a, b, c) entries
+leadingEightDynamics = {
+    moral: leading_eight.build_d(*leading_eight.LEADING_EIGHT[moralNames[moral]])
+    for moral in leadingEightMorals
+}
+
+
+def initLeadingEight(moral, strategies):
+    return np.ones((N, N), int) * leading_eight.INITIAL_REPUTATION
+
+
 import reputation_updates
 from safedirep import initSafedirep
 import smart_mafia
@@ -190,3 +230,8 @@ newReputation = {
     safedirep2: reputation_updates.saferep,
     smartMafia: smart_mafia.update_reputation,
 }
+
+# All Leading-Eight morals share one generic, table-driven implementation
+for _moral in leadingEightMorals:
+    initMoral[_moral] = initLeadingEight
+    newReputation[_moral] = reputation_updates.leadingEight
