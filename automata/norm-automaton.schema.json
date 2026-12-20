@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "norm-automaton/1",
+  "type": "object",
+  "required": ["format", "norms"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "norm-automaton/1"},
+    "norms": {"type": "array", "items": {"$ref": "#/$defs/norm"}}
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": ["C", "D"],
+      "additionalProperties": false,
+      "properties": {"C": {"$ref": "#/$defs/targets"}, "D": {"$ref": "#/$defs/targets"}}
+    },
+    "targets": {"type": "object", "additionalProperties": {"type": "string"}},
+    "norm": {
+      "type": "object",
+      "required": ["name", "states", "good", "initial", "rule", "recipient", "delta"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "states": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "good": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "initial": {"type": "string"},
+        "rule": {"enum": ["DISC", "OR"]},
+        "recipient": {"enum": ["label", "state"]},
+        "delta": {"type": "object", "additionalProperties": {"$ref": "#/$defs/row"}}
+      }
+    }
+  }
+}

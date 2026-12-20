@@ -1,0 +1,602 @@
+{
+ "format": "norm-automaton/1",
+ "norms": [
+  {
+   "name": "L1",
+   "aliases": [
+    "Standing"
+   ],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "OR",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "bad"
+     }
+    }
+   }
+  },
+  {
+   "name": "L2",
+   "aliases": [
+    "Consistent standing"
+   ],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "OR",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "bad"
+     }
+    }
+   }
+  },
+  {
+   "name": "L3",
+   "aliases": [
+    "Simple standing"
+   ],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    }
+   }
+  },
+  {
+   "name": "L4",
+   "aliases": [],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    }
+   }
+  },
+  {
+   "name": "L5",
+   "aliases": [],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    }
+   }
+  },
+  {
+   "name": "L6",
+   "aliases": [
+    "Stern judging"
+   ],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    }
+   }
+  },
+  {
+   "name": "L7",
+   "aliases": [
+    "Strict standing",
+    "Staying"
+   ],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "good"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "bad"
+     }
+    }
+   }
+  },
+  {
+   "name": "L8",
+   "aliases": [
+    "Judging"
+   ],
+   "states": [
+    "good",
+    "bad"
+   ],
+   "good": [
+    "good"
+   ],
+   "initial": "good",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "good": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "good"
+     }
+    },
+    "bad": {
+     "C": {
+      "good": "good",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "bad"
+     }
+    }
+   }
+  },
+  {
+   "name": "Kandori(T=1)",
+   "states": [
+    "0",
+    "-1"
+   ],
+   "good": [
+    "0"
+   ],
+   "initial": "-1",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "0": {
+     "C": {
+      "good": "0",
+      "bad": "-1"
+     },
+     "D": {
+      "good": "-1",
+      "bad": "0"
+     }
+    },
+    "-1": {
+     "C": {
+      "good": "0",
+      "bad": "-1"
+     },
+     "D": {
+      "good": "-1",
+      "bad": "0"
+     }
+    }
+   }
+  },
+  {
+   "name": "Kandori(T=2)",
+   "states": [
+    "0",
+    "-1",
+    "-2"
+   ],
+   "good": [
+    "0"
+   ],
+   "initial": "-2",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "0": {
+     "C": {
+      "good": "0",
+      "bad": "-2"
+     },
+     "D": {
+      "good": "-2",
+      "bad": "0"
+     }
+    },
+    "-1": {
+     "C": {
+      "good": "0",
+      "bad": "-2"
+     },
+     "D": {
+      "good": "-2",
+      "bad": "0"
+     }
+    },
+    "-2": {
+     "C": {
+      "good": "-1",
+      "bad": "-2"
+     },
+     "D": {
+      "good": "-2",
+      "bad": "-1"
+     }
+    }
+   }
+  },
+  {
+   "name": "Kandori(T=3)",
+   "states": [
+    "0",
+    "-1",
+    "-2",
+    "-3"
+   ],
+   "good": [
+    "0"
+   ],
+   "initial": "-3",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "0": {
+     "C": {
+      "good": "0",
+      "bad": "-3"
+     },
+     "D": {
+      "good": "-3",
+      "bad": "0"
+     }
+    },
+    "-1": {
+     "C": {
+      "good": "0",
+      "bad": "-3"
+     },
+     "D": {
+      "good": "-3",
+      "bad": "0"
+     }
+    },
+    "-2": {
+     "C": {
+      "good": "-1",
+      "bad": "-3"
+     },
+     "D": {
+      "good": "-3",
+      "bad": "-1"
+     }
+    },
+    "-3": {
+     "C": {
+      "good": "-2",
+      "bad": "-3"
+     },
+     "D": {
+      "good": "-3",
+      "bad": "-2"
+     }
+    }
+   }
+  },
+  {
+   "name": "GandhiB",
+   "states": [
+    "ok",
+    "blindly_trust",
+    "always_defect",
+    "both"
+   ],
+   "good": [
+    "ok"
+   ],
+   "initial": "blindly_trust",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "ok": {
+     "C": {
+      "good": "ok",
+      "bad": "blindly_trust"
+     },
+     "D": {
+      "good": "always_defect",
+      "bad": "ok"
+     }
+    },
+    "blindly_trust": {
+     "C": {
+      "good": "blindly_trust",
+      "bad": "blindly_trust"
+     },
+     "D": {
+      "good": "both",
+      "bad": "ok"
+     }
+    },
+    "always_defect": {
+     "C": {
+      "good": "ok",
+      "bad": "both"
+     },
+     "D": {
+      "good": "always_defect",
+      "bad": "always_defect"
+     }
+    },
+    "both": {
+     "C": {
+      "good": "blindly_trust",
+      "bad": "both"
+     },
+     "D": {
+      "good": "both",
+      "bad": "always_defect"
+     }
+    }
+   }
+  },
+  {
+   "name": "GandhiG",
+   "states": [
+    "ok",
+    "blindly_trust",
+    "always_defect",
+    "both"
+   ],
+   "good": [
+    "ok"
+   ],
+   "initial": "ok",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "ok": {
+     "C": {
+      "good": "ok",
+      "bad": "blindly_trust"
+     },
+     "D": {
+      "good": "always_defect",
+      "bad": "ok"
+     }
+    },
+    "blindly_trust": {
+     "C": {
+      "good": "blindly_trust",
+      "bad": "blindly_trust"
+     },
+     "D": {
+      "good": "both",
+      "bad": "ok"
+     }
+    },
+    "always_defect": {
+     "C": {
+      "good": "ok",
+      "bad": "both"
+     },
+     "D": {
+      "good": "always_defect",
+      "bad": "always_defect"
+     }
+    },
+    "both": {
+     "C": {
+      "good": "blindly_trust",
+      "bad": "both"
+     },
+     "D": {
+      "good": "both",
+      "bad": "always_defect"
+     }
+    }
+   }
+  },
+  {
+   "name": "ALLD",
+   "states": [
+    "bad"
+   ],
+   "good": [],
+   "initial": "bad",
+   "rule": "DISC",
+   "recipient": "label",
+   "delta": {
+    "bad": {
+     "C": {
+      "good": "bad",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "bad"
+     }
+    }
+   }
+  },
+  {
+   "name": "ALLC",
+   "states": [
+    "bad"
+   ],
+   "good": [],
+   "initial": "bad",
+   "rule": "OR",
+   "recipient": "label",
+   "delta": {
+    "bad": {
+     "C": {
+      "good": "bad",
+      "bad": "bad"
+     },
+     "D": {
+      "good": "bad",
+      "bad": "bad"
+     }
+    }
+   }
+  }
+ ]
+}
